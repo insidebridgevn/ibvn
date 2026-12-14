@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inside Bridge line sheet</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fff6ea">
+<meta name="description" content="Inside Bridge Vietnam: Korean beauty brands distributed in Vietnam. Company and product line sheet 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inside Bridge Vietnam">
+<meta property="og:title" content="Inside Bridge Vietnam">
+<meta property="og:description" content="Korean beauty brands, distributed in Vietnam. Company and product line sheet 2026.">
+<meta property="og:image" content="https://insidebridgevn.github.io/ibvn/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://insidebridgevn.github.io/ibvn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://insidebridgevn.github.io/ibvn/og.png">
 <meta name="claude:search" content="Draft 2, a clean modern company and product line sheet for Inside Bridge, a Korean beauty distributor in Vietnam. Ten expanding brand panels lead to brand sections, each with a sticky product stage and an indexed product list with shade pickers. Warm white with orange accent, light and dark toggle. Also known as a B2B catalogue or lookbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -296,7 +312,7 @@ section.cs:first-of-type{padding-top:56px}section.cs:last-child{border-bottom:0}
 .bd:first-child{margin-top:44px}
 .bd::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:inherit;-webkit-mask:radial-gradient(60px 40px at 60px 40px,#000 98%,transparent) 0 0/120px 100% repeat-x;mask:radial-gradient(60px 40px at 60px 40px,#000 98%,transparent) 0 0/120px 100% repeat-x}
 .bd .top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
-.bd .no{font:400 22px 'Bagel Fat One',var(--display);color:var(--a)}
+.bd .no{font:600 15px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
 .bd h2{font:400 clamp(48px,9vw,128px)/.95 'Bagel Fat One',var(--display);letter-spacing:0;color:var(--ink);margin:8px 0 14px}
 .bd h2 span{color:var(--a)}
 .bd .story{font-size:17px;max-width:560px;color:var(--ink);opacity:.82;margin:0}
@@ -876,7 +892,7 @@ BR.forEach(b=>{
   const s=document.createElement('section');s.className='bd';s.id=b.id;s.style.setProperty('--a',b.a);
   s.innerHTML=`<div class="wrap">
    <div class="top"><div>
-     <div class="no">${b.no} / ${String(BR.length).padStart(2,'0')} · ${b.kind}</div>
+     <div class="no">${b.kind}</div>
      <h2 class="${ZZLOGO.has(b.id)?'bhl':''}" aria-label="${b.name.join('')}">${ZZLOGO.has(b.id)?ZZBL(b,'big'):b.name[0]+'<span>'+b.name[1]+'</span>'}</h2>
      <p class="story">${b.story}</p>
      <div class="meta">${b.soc.map(x=>`<a class="chip link" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div>
