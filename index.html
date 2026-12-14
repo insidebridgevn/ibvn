@@ -325,6 +325,7 @@ section.cs:first-of-type{padding-top:56px}section.cs:last-child{border-bottom:0}
 .bd .hero-img img{max-height:380px;width:auto;height:auto;filter:drop-shadow(0 22px 24px rgba(60,30,10,.25))}
 .bd .hero-img::before{content:"";position:absolute;inset:8% 6% 0;border-radius:50%;background:var(--a);opacity:.22;z-index:-1}
 .bd .filters{display:flex;gap:8px;flex-wrap:wrap;margin:46px 0 8px;align-items:center}
+.bd .filters .fsep{width:1px;height:26px;background:color-mix(in srgb,var(--a) 40%,transparent);margin:0 6px}.bd .chip.lc{border-style:dashed}
 .bd .filters .cnt{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
 .bd .shelf{position:relative;margin-top:10px}
 .bd .scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px 4px 30px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--a) transparent;cursor:grab}
@@ -970,13 +971,13 @@ BR.forEach(b=>{
      <p class="story">${b.story}</p>
      <div class="meta">${b.soc.map(x=>`<a class="chip link" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div>
    </div><div class="hero-img"><img src="${IMG[b.hero]}" alt="${b.name.join('')} products"></div></div>
-   <div class="filters" role="group" aria-label="Filter ${b.name.join('')}"><button class="chip on" data-c="*">All</button>${cats.length>1?cats.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join(''):''}<span class="cnt"></span></div>
-   <div class="shelf"><div class="scroller" tabindex="0">${b.P.map(p=>`<div class="prod" data-c="${p.c}"><div class="stg"><img src="${IMG[p.img]}" alt="${p.n}"></div><div class="plank"></div><a class="tag" href="#product-${p.s}">${p.n}<small>${p.l}</small></a></div>`).join('')}</div></div>
+   <div class="filters" role="group" aria-label="Filter ${b.name.join('')}"><button class="chip on" data-c="*">All</button>${cats.length>1?cats.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join(''):''}${b.id==='tob'?'<i class="fsep"></i>'+[...new Set(b.P.map(p=>p.l))].map(l=>`<button class="chip lc" data-l="${l}">${l}</button>`).join(''):''}<span class="cnt"></span></div>
+   <div class="shelf"><div class="scroller" tabindex="0">${b.P.map(p=>`<div class="prod" data-c="${p.c}" data-l="${p.l}"><div class="stg"><img src="${IMG[p.img]}" alt="${p.n}"></div><div class="plank"></div><a class="tag" href="#product-${p.s}">${p.n}<small>${p.l}</small></a></div>`).join('')}</div></div>
    <div class="hint">Drag the shelf sideways · tap a tag for full details</div>${b.x?BX(b):''}</div>`;
   host.appendChild(s);
   const sc=$('.scroller',s),cnt=$('.cnt',s);
   const upd=()=>{cnt.textContent=$$('.prod:not([hidden])',s).length+' of '+b.P.length+' products'};upd();
-  $$('.filters .chip',s).forEach(c=>c.onclick=()=>{$$('.filters .chip',s).forEach(x=>x.classList.toggle('on',x===c));$$('.prod',s).forEach(p=>p.hidden=!(c.dataset.c==='*'||p.dataset.c===c.dataset.c));sc.scrollTo({left:0});upd()});
+  $$('.filters .chip',s).forEach(c=>c.onclick=()=>{$$('.filters .chip',s).forEach(x=>x.classList.toggle('on',x===c));$$('.prod',s).forEach(p=>p.hidden=!(c.dataset.c==='*'||(c.dataset.c?p.dataset.c===c.dataset.c:p.dataset.l===c.dataset.l)));sc.scrollTo({left:0});upd()});
   let dn=false,sx=0,sl=0,mv=0;
   sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=sc.scrollLeft;mv=0});
   addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;mv=Math.max(mv,Math.abs(dx));if(mv>5)sc.classList.add('drag');sc.scrollLeft=sl-dx});
