@@ -639,6 +639,11 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
 .bd h2.bhl .bnl.big[src*=goodal]{height:clamp(44px,7vw,80px)}
 .bd h2.bhl .bnl.big[src*=tob]{height:clamp(26px,4.4vw,52px)}
 @media(max-width:820px){.pn.on h3.bhl .bnl{width:190px!important;max-height:40px!important}}
+
+.bsw .wrap{position:relative}.bsw .csub{cursor:grab}.bsw .csub.dg{cursor:grabbing;user-select:none}
+.bsa{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px var(--display);cursor:pointer;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;padding:0}
+.bsa.l{left:0}.bsa.r{right:0}.bsa[hidden]{display:none}
+@media(hover:none){.bsa{display:none}}
 </style>
 </head>
 <body>
@@ -1194,6 +1199,19 @@ function after(){
 addEventListener('hashchange',()=>setTimeout(after,0));
 setTimeout(after,60);
 new MutationObserver(()=>{clearTimeout(window.__pt);window.__pt=setTimeout(()=>{arm();armCount()},80)}).observe(document.body,{childList:true,subtree:true});
+})();
+
+(function(){const n=document.getElementById('bsub');if(!n)return;const w=n.parentElement;
+const L=document.createElement('button'),R=document.createElement('button');L.className='bsa l';R.className='bsa r';L.textContent='‹';R.textContent='›';L.setAttribute('aria-label','Previous brands');R.setAttribute('aria-label','Next brands');w.appendChild(L);w.appendChild(R);
+const upd=()=>{L.hidden=n.scrollLeft<8;R.hidden=n.scrollLeft+n.clientWidth>=n.scrollWidth-8};
+n.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);setTimeout(upd,1500);
+L.onclick=()=>n.scrollBy({left:-n.clientWidth*.7,behavior:'smooth'});R.onclick=()=>n.scrollBy({left:n.clientWidth*.7,behavior:'smooth'});
+let d=null,moved=false;
+n.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,l:n.scrollLeft};moved=false});
+addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){moved=true;n.classList.add('dg')}if(moved)n.scrollLeft=d.l-dx});
+addEventListener('pointerup',()=>{d=null;n.classList.remove('dg')});
+n.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+n.addEventListener('dragstart',e=>e.preventDefault());
 })();
 </script>
 
