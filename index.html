@@ -496,7 +496,7 @@ section.page.co{padding-top:48px;padding-bottom:40px}
 .pv{position:sticky;top:90px}
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
 .gl div{background:var(--soft);border-radius:18px;padding:14px 16px}.gl div:last-child:nth-child(odd){grid-column:1/-1}.gl small{display:block;font:500 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}.gl b{font:500 16px/1.25 var(--display)}
-.px{margin-top:84px}.px h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:12px 0 28px}
+.px{margin-top:56px}.px h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:12px 0 28px}
 .hl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .hl article{background:color-mix(in srgb,var(--a) 9%,var(--paper));border:1px solid var(--line);border-radius:26px;padding:26px 24px 28px}
 .hl i{font:normal 500 13px var(--display);color:var(--a);letter-spacing:.08em}.hl h3{font-size:21px;line-height:1.15;margin:34px 0 10px}.hl p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
@@ -676,6 +676,24 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
 @media(max-width:1100px){.bx-cards{grid-template-columns:repeat(3,1fr)}.bx-route{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:820px){.bx-facts{grid-template-columns:repeat(2,1fr)}.bx-idea{grid-template-columns:1fr;gap:26px}.bx-cards{grid-template-columns:repeat(2,1fr)}.bd .bx{margin-top:48px;gap:48px}}
 @media(max-width:520px){.bx-cards,.bx-route{grid-template-columns:1fr}}
+
+/* compact product details */
+.px.pk h2{font-size:clamp(24px,2.6vw,32px);margin:8px 0 18px}
+.pk2{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 44px;align-items:start}.pk3{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.pk .ab2t p,.pkl>p{margin:0 0 10px;font-size:15.5px;line-height:1.6}
+.pk h4{margin:20px 0 10px;font:600 13px var(--display);letter-spacing:.02em;color:var(--a)}.pkl>h4:first-child,.pkr>h4:first-child{margin-top:0}
+.pk .tipb{margin:12px 0 0;padding:12px 16px;border-radius:14px}.pk .tipb span{font-size:14px;line-height:1.5}
+.hl2{list-style:none;margin:0;padding:0;display:grid;gap:0}.hl2 li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.hl2 b{font:600 14px/1.4 var(--display)}.hl2 span{color:var(--muted)}
+.pk .fx div{padding:9px 0;grid-template-columns:120px 1fr}.pk .fx dd{font-size:14px}.pk .fx dt{font-size:11.5px}
+.pk .rt{gap:6px}.pk .rt li{padding:5px 12px 5px 5px;font-size:13px;gap:7px}.pk .rt li i{width:22px;height:22px;font-size:11px}
+.pk .fine{margin:8px 0 0;font-size:12px}
+.pk .ig{display:flex;flex-wrap:wrap;gap:6px}.pk .ig div{padding:7px 12px;border-radius:12px;flex-direction:row;align-items:baseline;gap:8px}.pk .ig b{font-size:13.5px}.pk .ig span{font-size:12.5px}
+.pk .ig div:hover,.pk .us li:hover{transform:none;box-shadow:none}
+.pk .us{display:grid;grid-template-columns:1fr;gap:0}.pk .us li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0}
+.pk .us i{width:24px;height:24px;font-size:12px}.pk .us p{margin:2px 0 0;font-size:14.5px;line-height:1.5}
+.pk .inc{margin-top:12px}
+@media(max-width:860px){.pk2{grid-template-columns:1fr;gap:14px}.hl2 li{grid-template-columns:1fr;gap:2px}.pk .fx div{grid-template-columns:110px 1fr}}
 </style>
 </head>
 <body>
@@ -985,12 +1003,11 @@ function renderProduct(p){
    ${p.sh?`<h4>Shades</h4><div class="sw">${p.sh.map((s,k)=>`<button data-k="${k}"><i style="background:${s[1]}"></i><span><small>${s[2]||String(k+1).padStart(2,'0')}</small>${s[0]}</span></button>`).join('')}</div><div class="fine">Tap a shade to preview it. Swatches are an on-screen approximation.</div>`:''}
    <div class="cta"><a class="btn o" href="${mail}">Enquire about this product</a><a class="btn g" href="#${b.id}">Back to ${bn}</a></div>
    <div class="fine">Email ibvn@insidegroup.co.kr for ingredients, pack sizes and trade pricing.</div></div></div>
-  ${dd.ov?`<section class="px"><div class="lab"><b>●</b> Overview</div><h2>About this product</h2><div class="ab2"><div class="ab2t">${(Array.isArray(dd.ov)?dd.ov:[dd.ov]).map(t=>`<p>${esc(t)}</p>`).join('')}${dd.tip?`<div class="tipb"><b>Good to know</b><span>${esc(dd.tip)}</span></div>`:''}</div>${(dd.fx&&dd.fx.length)?`<dl class="fx">${dd.fx.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`:''}</div></section>`:''}
-  ${dd.pts.length?`<section class="px"><div class="lab"><b>●</b> Highlights</div><h2>Why it stands out</h2><div class="hl">${dd.pts.map((t,k)=>`<article><i>${String(k+1).padStart(2,'0')}</i><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></article>`).join('')}</div></section>`:''}
-  ${(stepI>=0||weekly)?`<section class="px"><div class="lab"><b>●</b> Routine</div><h2>Where it fits in your routine</h2><ol class="rt">${STEPS.map((x,k)=>`<li class="${k===stepI?'on':''}"><i>${k+1}</i><span>${x[0]}</span></li>`).join('')}</ol><p class="fine">${weekly?'A weekly extra step, used after cleansing in place of or alongside the usual steps.':'Typical order for a skincare routine. This product is the highlighted step.'}</p></section>`:''}
-  ${dd.ing.length?`<section class="px"><div class="lab"><b>●</b> Ingredients</div><h2>Key ingredients</h2><div class="ig">${dd.ing.map(x=>`<div><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</div>`).join('')}</div><p class="fine">Highlights only, not the full INCI list. Ask us for the full ingredient list.</p></section>`:''}
-  ${dd.inci?`<section class="px"><div class="lab"><b>●</b> Formula</div><h2>Full ingredient list</h2><details class="inc"><summary>Show all ingredients</summary><p>${esc(dd.inci)}</p></details><p class="fine">As listed by the retailer. Always check the pack for the current formula.</p></section>`:''}
-  ${dd.use.length?`<section class="px"><div class="lab"><b>●</b> Usage</div><h2>How to use</h2><ol class="us">${dd.use.map((t,k)=>`<li><i>${k+1}</i><p>${esc(t)}</p></li>`).join('')}</ol></section>`:''}
+  <section class="px pk"><div class="lab"><b>●</b> Overview</div><h2>About this product</h2>
+  <div class="pk2"><div class="pkl">${dd.ov?(Array.isArray(dd.ov)?dd.ov:[dd.ov]).map(t=>`<p>${esc(t)}</p>`).join(''):''}${dd.tip?`<div class="tipb"><b>Good to know</b><span>${esc(dd.tip)}</span></div>`:''}${dd.pts.length?`<h4>Why it stands out</h4><ul class="hl2">${dd.pts.map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('')}</ul>`:''}</div>
+  <div class="pkr">${(dd.fx&&dd.fx.length)?`<dl class="fx">${dd.fx.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`:''}${(stepI>=0||weekly)?`<h4>Where it fits in your routine</h4><ol class="rt">${STEPS.map((x,k)=>`<li class="${k===stepI?'on':''}"><i>${k+1}</i><span>${x[0]}</span></li>`).join('')}</ol><p class="fine">${weekly?'A weekly extra step, used after cleansing in place of or alongside the usual steps.':'Typical order for a skincare routine. This product is the highlighted step.'}</p>`:''}</div></div>
+  ${(dd.ing.length||dd.use.length)?`<div class="pk2 pk3"><div class="pkl">${dd.ing.length?`<h4>Key ingredients</h4><div class="ig">${dd.ing.map(x=>`<div><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</div>`).join('')}</div><p class="fine">Highlights only, not the full INCI list. Ask us for the full ingredient list.</p>`:''}${dd.inci?`<details class="inc"><summary>Show all ingredients</summary><p>${esc(dd.inci)}</p></details><p class="fine">As listed by the retailer. Always check the pack for the current formula.</p>`:''}</div>
+  <div class="pkr">${dd.use.length?`<h4>How to use</h4><ol class="us">${dd.use.map((t,k)=>`<li><i>${k+1}</i><p>${esc(t)}</p></li>`).join('')}</ol>`:''}</div></div>`:''}</section>
   ${same.length?`<section class="px"><div class="lab"><b>●</b> ${esc(p.l)}</div><h2>Same range</h2><div class="rg">${same.map(x=>`<a class="rc" href="#product-${x.s}"><div><img src="${IMG[x.img]}" alt=""></div><span>${esc(x.n)}</span></a>`).join('')}</div></section>`:''}
   <section class="px tr"><div><div class="lab"><b>●</b> Trade</div><h2>For retailers and distributors</h2><p>Interested in stocking ${esc(p.n)}? Tell us your market and channel and we will come back with ingredients, pack sizes and trade pricing.</p></div><div><a class="btn o" href="${mail}">Enquire about this product</a>${dd.src?`<p class="fine">Product information compiled from: ${esc(dd.src)}.</p>`:''}</div></section>
   <div class="ab"><div><div class="lab"><b>●</b> About the brand</div><h2 style="margin-top:12px">${bn}</h2></div><div><p>${b.story}</p><div class="soc">${b.soc.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div></div></div>
