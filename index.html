@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Inside Bridge line sheet</title>
+<title>INSIDE BRIDGE VN</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#fff6ea">
-<meta name="description" content="Inside Bridge Vietnam: Korean beauty brands distributed in Vietnam. Company and product line sheet 2026.">
+<meta name="description" content="Inside Bridge Vietnam: Korean beauty brands distributed in Vietnam.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Inside Bridge Vietnam">
-<meta property="og:title" content="Inside Bridge Vietnam">
-<meta property="og:description" content="Korean beauty brands, distributed in Vietnam. Company and product line sheet 2026.">
+<meta property="og:site_name" content="INSIDE BRIDGE VN">
+<meta property="og:title" content="INSIDE BRIDGE VN">
+<meta property="og:description" content="Korean beauty brands, distributed in Vietnam.">
 <meta property="og:image" content="https://insidebridgevn.github.io/ibvn/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -874,7 +874,7 @@ $('#np').textContent=PROD.length;
 const AR='<svg class="ar" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h10M10 5l4 4-4 4"/></svg>';
 
 const ZZLOGO=new Set(['tob','moremo','mumchit','ynm','podl','fwee','shai','clio','numbuzin','goodal']);
-const ZZBL=(b,c)=>ZZLOGO.has(b.id)?`<img class="bnl ${c||''}" src="logos/brand-${b.id}.webp" alt="${b.name.join('')}">`:b.name.join('');
+const ZZBL=(b,c)=>ZZLOGO.has(b.id)?`<img class="bnl ${c||''}" src="logos/brand-${b.id}.webp?v=2" alt="${b.name.join('')}">`:b.name.join('');
 $$('.mb').forEach(m=>m.innerHTML=BR.map(b=>`<a href="#${b.id}"><i style="background:${b.a}"></i>${ZZBL(b,'sm')}</a>`).join(''));
 /* hero accordion */
 const acc=$('#acc');
@@ -955,7 +955,7 @@ function renderProduct(p){
   const sw=$$('.sw button',PP),pic=$('.pic2',PP),bl=$('.blob',PP),cu=$('.cur',PP);
   sw.forEach(btn=>btn.onclick=()=>{sw.forEach(x=>x.classList.toggle('on',x===btn));const s=p.sh[btn.dataset.k];bl.style.display='block';bl.style.background=s[1];cu.style.display='block';cu.textContent=(s[2]||String(+btn.dataset.k+1).padStart(2,'0'))+' '+s[0];pic.style.background=`color-mix(in srgb,${s[1]} 24%,var(--paper))`});
 }
-const PAGES={home:'Inside Bridge line sheet',company:'Company',
+const PAGES={home:'INSIDE BRIDGE VN',company:'Company',
  'company-ceo':'CEO message','company-journey':'Our journey','company-vietnam':'Inside Bridge Vietnam','company-vision':'Vision and values','company-business':'What we do',
  brands:'Brands',activities:'Activities',partners:'Partners',contact:'Contact us'};
 const CO=[['company','Overview'],['company-ceo','CEO message'],['company-journey','Our journey'],['company-vietnam','Inside Bridge Vietnam'],['company-vision','Vision and values'],['company-business','What we do']];
