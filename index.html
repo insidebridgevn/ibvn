@@ -706,6 +706,18 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
 .pv:has(.gal) .pic2{aspect-ratio:1/1;min-height:0;padding:0;overflow:hidden}.pv:has(.gal) .pic2 img{max-height:80%;max-width:80%;object-fit:contain}.pic2.ph img{max-height:none!important;max-width:none!important;width:100%;height:100%;object-fit:cover;filter:none;animation:none!important;transform:none!important}
 .hl2 li.nt{grid-template-columns:1fr}.hl2 li.nt span{color:var(--ink)}
 @media(max-width:700px){.gal button{width:58px;height:58px}}
+/* brand mega flyout */
+.tmenu.mb{overflow:visible}
+.tmenu.mb a[data-b]{position:relative}
+.tmenu.mb[data-hov] a[data-b]:hover{background:var(--soft);color:var(--ink)}
+.fly{position:absolute;left:calc(100% - 1px);top:-1px;min-height:calc(100% + 2px);width:min(640px,calc(100vw - 420px));box-sizing:border-box;background:var(--paper);border:1px solid var(--line);border-radius:0 16px 16px 16px;box-shadow:0 22px 50px rgba(0,0,0,.14);padding:18px 22px 20px;max-height:80vh;overflow:auto}
+.fp{display:none}.fh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--a)}
+.fh a{font:700 18px var(--display);color:var(--ink);text-decoration:none;padding:0!important;background:none!important}.fh span{font-size:12.5px;color:var(--muted)}
+.fg{columns:2;column-gap:28px}.fc{break-inside:avoid;margin-bottom:14px}
+.fc h5{margin:0 0 4px;font:700 11.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.tmenu .fc a{display:block;padding:5px 0;border-radius:0;font-size:14px;line-height:1.35;color:var(--ink);background:none}
+.tmenu .fc a:hover{background:none;color:var(--a);text-decoration:underline}
+.tmenu.mb[data-hov="tob"] .fp[data-b="tob"],.tmenu.mb[data-hov="moremo"] .fp[data-b="moremo"],.tmenu.mb[data-hov="mumchit"] .fp[data-b="mumchit"],.tmenu.mb[data-hov="ynm"] .fp[data-b="ynm"],.tmenu.mb[data-hov="podl"] .fp[data-b="podl"],.tmenu.mb[data-hov="fwee"] .fp[data-b="fwee"],.tmenu.mb[data-hov="shai"] .fp[data-b="shai"],.tmenu.mb[data-hov="clio"] .fp[data-b="clio"],.tmenu.mb[data-hov="numbuzin"] .fp[data-b="numbuzin"],.tmenu.mb[data-hov="goodal"] .fp[data-b="goodal"]{display:block}
 </style>
 </head>
 <body>
@@ -942,7 +954,13 @@ const AR='<svg class="ar" viewBox="0 0 18 18" fill="none" stroke="currentColor" 
 
 const ZZLOGO=new Set(['tob','moremo','mumchit','ynm','podl','fwee','shai','clio','numbuzin','goodal']);
 const ZZBL=(b,c)=>ZZLOGO.has(b.id)?`<img class="bnl ${c||''}" src="logos/brand-${b.id}.webp?v=3" alt="${b.name.join('')}">`:b.name.join('');
-$$('.mb').forEach(m=>m.innerHTML=BR.map(b=>`<a href="#${b.id}"><i style="background:${b.a}"></i>${ZZBL(b,'sm')}</a>`).join(''));
+$$('.mb').forEach(m=>m.innerHTML=BR.map(b=>`<a href="#${b.id}" data-b="${b.id}"><i style="background:${b.a}"></i>${ZZBL(b,'sm')}</a>`).join(''));
+(()=>{const m=$('.tmenu.mb');if(!m)return;const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const fl=document.createElement('div');fl.className='fly';
+fl.innerHTML=BR.map(b=>{const g={};b.P.forEach(p=>(g[p.c]=g[p.c]||[]).push(p));return `<div class="fp" data-b="${b.id}" style="--a:${b.a}"><div class="fh"><a href="#${b.id}">${E(b.name.join(''))}</a><span>${b.P.length} products</span></div><div class="fg">${Object.keys(g).map(c=>`<div class="fc"><h5>${E(c)}</h5>${g[c].map(p=>`<a href="#product-${p.s}">${E(p.n)}</a>`).join('')}</div>`).join('')}</div></div>`}).join('');
+m.appendChild(fl);m.dataset.hov=BR[0].id;
+m.addEventListener('mouseover',e=>{const a=e.target.closest('a[data-b]');if(a&&a.parentElement===m)m.dataset.hov=a.dataset.b});
+m.addEventListener('focusin',e=>{const a=e.target.closest('a[data-b]');if(a&&a.parentElement===m)m.dataset.hov=a.dataset.b});
+fl.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href').startsWith('#')&&!a.getAttribute('href').startsWith('#product-'))setCur(a.getAttribute('href').slice(1))})})();
 /* hero accordion */
 const acc=$('#acc');
 acc.innerHTML=BR.map((b,i)=>`<a class="pn${i===0?' on':''}" href="#${b.id}" style="--a:${b.a}" data-i="${i}"><div class="t"><span class="n">${b.no}</span><h3 class="${ZZLOGO.has(b.id)?'bhl':''}"><span class="tx">${b.name.join('')}</span>${ZZLOGO.has(b.id)?ZZBL(b):''}</h3><span class="k">${b.kind}</span></div><img src="${IMG[b.hero]}" alt=""><span class="go">View ${b.P.length} products</span></a>`).join('');
@@ -1099,6 +1117,7 @@ const I18N={"Home":["Trang chủ","홈"],"Company":["Công ty","회사 소개"],
 let LANG='en';
 const PAT=[
  [/^(\d+) of (\d+) products$/,(L,a,b)=>L?`총 ${b}개 중 ${a}개 제품`:`${a} / ${b} sản phẩm`],
+ [/^(\d+) products$/,(L,n)=>L?`제품 ${n}개`:`${n} sản phẩm`],
  [/^View (\d+) products$/,(L,n)=>L?`제품 ${n}개 보기`:`Xem ${n} sản phẩm`],
  [/^(\d\d \/ \d\d) · (.+)$/,(L,n,k)=>n+' · '+tr(k)],
  [/^2026, item (\d+) of (\d+)$/,(L,a,b)=>L?`2026년, ${b}개 중 ${a}번째`:`2026, mục ${a} trên ${b}`],
@@ -1124,7 +1143,7 @@ function applyLang(){
   while(n=w.nextNode()){
     const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))continue;
     const info=NI.get(n),o=(info&&n.nodeValue===info.t)?info.o:n.nodeValue,key=o.trim();if(!key)continue;
-    const out=LANG==='en'?o:o.replace(key,()=>tr(key,!!p.closest('.filters button,.tags span,.spec dd')));
+    const out=LANG==='en'?o:o.replace(key,()=>tr(key,!!p.closest('.filters button,.tags span,.spec dd,.fc h5')));
     if(out!==n.nodeValue)n.nodeValue=out;NI.set(n,{o,t:out});
   }
   $$('[placeholder],[aria-label]').forEach(el=>['placeholder','aria-label'].forEach(a=>{
