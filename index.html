@@ -1061,10 +1061,20 @@ function applyLang(){
   const tt=LANG==='en'?TI.o:tr(TI.o);document.title=tt;TI.t=tt;
   mo.observe(document.body,{childList:true,subtree:true,characterData:true});busy=false;
 }
-function setLang(l){LANG=l;document.documentElement.lang=l;$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('ib-lang',l)}catch(e){}applyLang()}
+const SLUG={vi:'vi',ko:'kr',en:'en'},FROMSLUG={vi:'vi',kr:'ko',ko:'ko',en:'en'};
+const PM=location.pathname.match(/^(.*?)\/(vi|kr|ko|en)\/?$/);
+const PATHMODE=!!PM||/github\.io$|^(www\.)?insidebridge/i.test(location.hostname);
+const BASEP=PM?PM[1]+'/':location.pathname.replace(/[^\/]*$/,'');
+function syncURL(l){try{
+  if(PATHMODE){const u=BASEP+SLUG[l]+'/'+location.hash;if(location.pathname+location.hash!==u)history.replaceState(null,'',u)}
+  else{const q=new URLSearchParams(location.search);q.set('lang',SLUG[l]);history.replaceState(null,'',location.pathname+'?'+q+location.hash)}
+}catch(e){}}
+function setLang(l,noUrl){LANG=l;document.documentElement.lang=l;$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('ib-lang',l)}catch(e){}applyLang();if(!noUrl)syncURL(l)}
 $$('.lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let saved='en';try{saved=localStorage.getItem('ib-lang')||'en'}catch(e){}
-setLang(['vi','ko','en'].includes(saved)?saved:'en');
+const QL=new URLSearchParams(location.search).get('lang');
+const init=(PM&&FROMSLUG[PM[2]])||(QL&&FROMSLUG[QL])||saved;
+setLang(['vi','ko','en'].includes(init)?init:'en',!(PM||QL));
 </script>
 <script>
 /* ===== premium layer ===== */
