@@ -711,7 +711,7 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
 .tmenu.mb a[data-b]{position:relative}
 .tmenu.mb[data-hov] a[data-b]:hover{background:var(--soft);color:var(--ink)}
 .fly{position:absolute;left:calc(100% - 1px);top:-1px;min-height:calc(100% + 2px);width:min(640px,calc(100vw - 420px));box-sizing:border-box;background:var(--paper);border:1px solid var(--line);border-radius:0 16px 16px 16px;box-shadow:0 22px 50px rgba(0,0,0,.14);padding:18px 22px 20px;max-height:80vh;overflow:auto}
-.fp{display:none}.fh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--a)}
+.fly{display:none}.tmenu.mb[data-hov] .fly{display:block}.fp{display:none}.fh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--a)}
 .fh a{font:700 18px var(--display);color:var(--ink);text-decoration:none;padding:0!important;background:none!important}.fh span{font-size:12.5px;color:var(--muted)}
 .fg{columns:2;column-gap:28px}.fc{break-inside:avoid;margin-bottom:14px}
 .fc h5{margin:0 0 4px;font:700 11.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
@@ -957,7 +957,7 @@ const ZZBL=(b,c)=>ZZLOGO.has(b.id)?`<img class="bnl ${c||''}" src="../logos/bran
 $$('.mb').forEach(m=>m.innerHTML=BR.map(b=>`<a href="#${b.id}" data-b="${b.id}"><i style="background:${b.a}"></i>${ZZBL(b,'sm')}</a>`).join(''));
 (()=>{const m=$('.tmenu.mb');if(!m)return;const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const fl=document.createElement('div');fl.className='fly';
 fl.innerHTML=BR.map(b=>{const g={};b.P.forEach(p=>(g[p.c]=g[p.c]||[]).push(p));return `<div class="fp" data-b="${b.id}" style="--a:${b.a}"><div class="fh"><a href="#${b.id}">${E(b.name.join(''))}</a><span>${b.P.length} products</span></div><div class="fg">${Object.keys(g).map(c=>`<div class="fc"><h5>${E(c)}</h5>${g[c].map(p=>`<a href="#product-${p.s}">${E(p.n)}</a>`).join('')}</div>`).join('')}</div></div>`}).join('');
-m.appendChild(fl);m.dataset.hov=BR[0].id;
+m.appendChild(fl);m.addEventListener('mouseleave',()=>{delete m.dataset.hov});$('#tdb').addEventListener('mouseleave',()=>{delete m.dataset.hov});
 m.addEventListener('mouseover',e=>{const a=e.target.closest('a[data-b]');if(a&&a.parentElement===m)m.dataset.hov=a.dataset.b});
 m.addEventListener('focusin',e=>{const a=e.target.closest('a[data-b]');if(a&&a.parentElement===m)m.dataset.hov=a.dataset.b});
 fl.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href').startsWith('#')&&!a.getAttribute('href').startsWith('#product-'))setCur(a.getAttribute('href').slice(1))})})();
