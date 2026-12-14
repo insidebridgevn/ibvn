@@ -696,11 +696,13 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
 @media(max-width:860px){.pk2{grid-template-columns:1fr;gap:14px}.hl2 li{grid-template-columns:1fr;gap:2px}.pk .fx div{grid-template-columns:110px 1fr}}
 
 /* product gallery */
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);color:var(--ink);font:400 26px/1 var(--display);cursor:pointer;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s,background .2s}
+.gnav:hover{background:var(--paper);transform:translateY(-50%) scale(1.08)}.gp{left:14px}.gn{right:14px}
 .gal{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .gal button{width:68px;height:68px;padding:0;border-radius:14px;border:2px solid var(--line);background:var(--paper);overflow:hidden;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
 .gal button img{width:100%;height:100%;object-fit:cover}.gal button:first-child img{object-fit:contain;padding:6px}
 .gal button:hover{transform:translateY(-2px)}.gal button.on{border-color:var(--a)}
-.pic2.ph{padding:0;min-height:0;aspect-ratio:1/1}.pic2.ph img{max-height:none;width:100%;height:100%;object-fit:cover;filter:none;animation:none!important;transform:none!important}
+.pv:has(.gal) .pic2{aspect-ratio:1/1;min-height:0;padding:0;overflow:hidden}.pv:has(.gal) .pic2 img{max-height:80%;max-width:80%;object-fit:contain}.pic2.ph img{max-height:none!important;max-width:none!important;width:100%;height:100%;object-fit:cover;filter:none;animation:none!important;transform:none!important}
 .hl2 li.nt{grid-template-columns:1fr}.hl2 li.nt span{color:var(--ink)}
 @media(max-width:700px){.gal button{width:58px;height:58px}}
 </style>
@@ -1005,7 +1007,7 @@ function renderProduct(p){
   const same=b.P.filter(x=>x!==p&&x.l===p.l).slice(0,6);
   const glance=[['Size',dd.sz||sz],['Suitable for',dd.skin],['Category',p.c],['Range',p.l]].filter(r=>r[1]);
   PP.innerHTML=`<nav class="bc" aria-label="Breadcrumb"><a href="#top">Home</a><span>/</span><a href="#${b.id}">${bn}</a><span>/</span><span>${esc(p.n)}</span></nav>
-  <div class="pgrid"><div class="pv"><div class="pic2"><img src="${IMG[p.img]}" alt="${esc(p.n)}"><div class="blob"></div><div class="cur"></div></div>${(dd.gal&&dd.gal.length)?`<div class="gal" role="group" aria-label="Photos">${[IMG[p.img]].concat(dd.gal).map((u,k)=>`<button type="button" class="${k?'':'on'}" data-u="${u}" data-ph="${k?1:0}" aria-label="Photo ${k+1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
+  <div class="pgrid"><div class="pv"><div class="pic2"><img src="${IMG[p.img]}" alt="${esc(p.n)}"><div class="blob"></div><div class="cur"></div>${(dd.gal&&dd.gal.length)?`<button type="button" class="gnav gp" aria-label="Previous photo">&#8249;</button><button type="button" class="gnav gn" aria-label="Next photo">&#8250;</button>`:''}</div>${(dd.gal&&dd.gal.length)?`<div class="gal" role="group" aria-label="Photos">${[IMG[p.img]].concat(dd.gal).map((u,k)=>`<button type="button" class="${k?'':'on'}" data-u="${u}" data-ph="${k?1:0}" aria-label="Photo ${k+1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
   <div class="pi"><div class="lab"><b>●</b> ${bn} · ${p.l}</div><h1>${esc(p.n)}</h1><p class="lead">${esc(desc)}</p>
    <div class="tags"><span>${p.c}</span><span>${p.l}</span>${(dd.sz||sz)?`<span>${dd.sz||sz}</span>`:''}${p.sh?`<span>${p.sh.length} shades</span>`:''}</div>
    <div class="gl">${glance.map(r=>`<div><small>${r[0]}</small><b>${esc(r[1])}</b></div>`).join('')}</div>
@@ -1252,7 +1254,7 @@ function product(){
   document.body.appendChild(mb);grid=$('.pgrid',PP);
   mb.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a){e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'})}});
   const pic=$('.pic2',PP),im=pic&&pic.querySelector('img');
-  $$('.gal button',PP).forEach(bt=>bt.onclick=()=>{$$('.gal button',PP).forEach(x=>x.classList.toggle('on',x===bt));im.src=bt.dataset.u;pic.classList.toggle('ph',bt.dataset.ph==='1');im.style.transform=''});
+  const gb=$$('.gal button',PP);let gi=0;const go=k=>{gi=(k+gb.length)%gb.length;const bt=gb[gi];gb.forEach(x=>x.classList.toggle('on',x===bt));im.src=bt.dataset.u;pic.classList.toggle('ph',bt.dataset.ph==='1');im.style.transform=''};gb.forEach((bt,k)=>bt.onclick=()=>go(k));const gp=$('.gp',PP),gn=$('.gn',PP);if(gp){gp.onclick=()=>go(gi-1);gn.onclick=()=>go(gi+1)}
   if(pic&&im&&matchMedia('(hover:hover)').matches&&!RM){
     pic.addEventListener('mousemove',e=>{const r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.animation='none';im.style.transform=`translate(${x*14}px,${y*14}px) rotate(${x*4}deg) scale(1.04)`});
     pic.addEventListener('mouseleave',()=>{im.style.transform='';im.style.animation=''});
