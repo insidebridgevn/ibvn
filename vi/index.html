@@ -718,6 +718,10 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
 .tmenu .fc a{display:block;padding:5px 0;border-radius:0;font-size:14px;line-height:1.35;color:var(--ink);background:none}
 .tmenu .fc a:hover{background:none;color:var(--a);text-decoration:underline}
 .tmenu.mb[data-hov="tob"] .fp[data-b="tob"],.tmenu.mb[data-hov="moremo"] .fp[data-b="moremo"],.tmenu.mb[data-hov="mumchit"] .fp[data-b="mumchit"],.tmenu.mb[data-hov="ynm"] .fp[data-b="ynm"],.tmenu.mb[data-hov="podl"] .fp[data-b="podl"],.tmenu.mb[data-hov="fwee"] .fp[data-b="fwee"],.tmenu.mb[data-hov="shai"] .fp[data-b="shai"],.tmenu.mb[data-hov="clio"] .fp[data-b="clio"],.tmenu.mb[data-hov="numbuzin"] .fp[data-b="numbuzin"],.tmenu.mb[data-hov="goodal"] .fp[data-b="goodal"]{display:block}
+
+/* product image half size */
+.pgrid{grid-template-columns:1.9fr 6fr}.pv:has(.gal) .pic2{min-height:0}.pic2{min-height:230px;padding:18px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.pv{width:50%;min-width:200px;margin:0 auto}.pic2{min-height:0}}
 </style>
 </head>
 <body>
