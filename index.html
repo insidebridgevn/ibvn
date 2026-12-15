@@ -990,6 +990,7 @@ const esc2=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 const NARROW={get matches(){return innerWidth<=860}};
 const host=$('#brands');
+const dupL=(a,b)=>{const w=x=>x.toLowerCase().replace(/&/g,' ').split(/[^a-z0-9]+/).filter(Boolean),A=w(a),B=w(b),sm=(x,y)=>x.length<=y.length&&x.every(t=>y.some(u=>u===t||(t.length>=4&&u.length>=4&&(u.startsWith(t.slice(0,5))||t.startsWith(u.slice(0,5))))));return sm(A,B)||sm(B,A)};
 BR.forEach(b=>{
   const cats=[...new Set(b.P.map(p=>p.c))];
   const s=document.createElement('section');s.className='bd';s.id=b.id;s.style.setProperty('--a',b.a);
@@ -1000,7 +1001,7 @@ BR.forEach(b=>{
      <p class="story">${b.story}</p>
      <div class="meta">${b.soc.map(x=>`<a class="chip link" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div>
    </div><div class="hero-img"><img src="${IMG[b.hero]}" alt="${b.name.join('')} products"></div></div>
-   <div class="filters" role="group" aria-label="Filter ${b.name.join('')}"><button class="chip on" data-c="*">All</button>${cats.length>1?cats.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join(''):''}${(()=>{const ls=[...new Set(b.P.map(p=>p.l))].filter(l=>!cats.includes(l));return ls.length>1?'<i class="fsep"></i>'+ls.map(l=>`<button class="chip lc" data-l="${l}">${l}</button>`).join(''):''})()}<span class="cnt"></span></div>
+   <div class="filters" role="group" aria-label="Filter ${b.name.join('')}"><button class="chip on" data-c="*">All</button>${cats.length>1?cats.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join(''):''}${(()=>{const ls=[...new Set(b.P.map(p=>p.l))].filter(l=>!cats.some(c=>dupL(l,c)));return ls.length>1?'<i class="fsep"></i>'+ls.map(l=>`<button class="chip lc" data-l="${l}">${l}</button>`).join(''):''})()}<span class="cnt"></span></div>
    <div class="shelf"><div class="scroller" tabindex="0">${b.P.map(p=>`<div class="prod" data-c="${p.c}" data-l="${p.l}"><div class="stg"><img src="${IMG[p.img]}" alt="${p.n}"></div><div class="plank"></div><a class="tag" href="#product-${p.s}">${p.n}<small>${p.l}</small></a></div>`).join('')}</div></div>
    <div class="hint">Drag the shelf sideways · tap a tag for full details</div>${b.x?BX(b):''}</div>`;
   host.appendChild(s);
