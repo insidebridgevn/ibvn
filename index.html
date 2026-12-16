@@ -906,7 +906,6 @@ h3.bhl .bnl[src*=ynm]{filter:brightness(0)}
   <div class="pcap"><h3>Other brands</h3><span>More brands in our portfolio, beyond the main ten</span></div>
   <div class="obg"><h4>Make-up</h4><div class="lgs ob" id="lg-ob1"></div></div>
   <div class="obg"><h4>Skin care</h4><div class="lgs ob" id="lg-ob2"></div></div>
-  <div class="obg"><h4>Distribution brands</h4><div class="lgs ob" id="lg-ob3"></div></div>
 </section>
 
 <section class="wrap page co" data-pg="contact">
@@ -1068,7 +1067,6 @@ $$('.mc').forEach(m=>m.innerHTML=CO.map(([h,n])=>`<a href="#${h}">${n}</a>`).joi
 /* partners page */
 const LG=[['watsons','Watsons'],['guardian','Guardian'],['sociolla','Sociolla'],['hasaki','Hasaki'],['cocolux','Cocolux'],['beautyworld','AB Beauty World'],['skinfood','Thegioi Skin Food'],['nuty','Nuty Cosmetics'],['lamthao','Lam Thao Cosmetics'],['sammishop','Sammi Shop'],['lottemart','Lotte Mart'],['aeon','AEON'],['oliveyoung','Olive Young'],['hands','Hands'],['loft','LOFT'],['matsukiyo','Matsukiyo'],['mannings','Mannings'],['hktv','HKTVmall'],['shopin','shop in'],['creemare','CREE`MARE']];
 const DFL=[['shinsegae','Shinsegae Duty Free'],['shillaipark','Shilla I\'Park Duty Free'],['lottedf','Lotte Duty Free'],['theshilla','The Shilla Duty Free'],['hyundaidf','Hyundai Duty Free'],['dfs','DFS / T Galleria']];
-const DB=[['lghh','LG H&H'],['itsskin','It\'s Skin'],['muzigae','Muzigae Mansion'],['ordinary','The Ordinary'],['doctob','Doctob'],['smilebloom','Smilebloom'],['tirtir','Tirtir'],['purito','Purito Seoul']];
 const LGE=[['shopee','Shopee'],['tiktokshop','TikTok Shop']];
 const BLS=JSON.parse('{"watsons": [336, 70], "sociolla": [252, 64], "guardian": [282, 76], "matsukiyo": [276, 110], "aeon": [264, 88], "hktv": [352, 84], "mannings": [292, 90], "cocolux": [122, 75], "hasaki": [206, 48], "skinfood": [217, 193], "nuty": [160, 83], "beautyworld": [282, 83], "lottemart": [420, 49], "oliveyoung": [384, 64], "lamthao": [185, 108], "sammishop": [365, 126], "hands": [420, 116], "loft": [256, 178], "shopee": [420, 134], "tiktokshop": [420, 76], "lghh": [228, 52], "itsskin": [230, 72], "muzigae": [234, 104], "ordinary": [242, 88], "doctob": [262, 46], "smilebloom": [246, 120], "tirtir": [292, 54], "purito": [196, 92], "shopin": [292, 54], "creemare": [272, 80], "shinsegae": [364, 62], "shillaipark": [260, 92], "lottedf": [112, 116], "theshilla": [204, 88], "hyundaidf": [360, 104], "dfs": [294, 90]}');
 const OB1=[['ob-coralhaze','coralhaze'],['ob-peripera','peripera'],['ob-tonymoly','TONYMOLY'],['ob-naming','NAMING.'],['ob-kirsh','KIRSH BLENDING']];
@@ -1076,7 +1074,7 @@ const OB2=[['ob-leaders','LEADERS'],['ob-vt','VT Cosmetics'],['ob-dermatory','DE
 Object.assign(BLS,{"ob-clio": [302, 106], "ob-coralhaze": [474, 86], "ob-leaders": [313, 52], "ob-numbuzin": [461, 76], "ob-kirsh": [122, 140], "ob-vt": [122, 82], "ob-peripera": [520, 117], "ob-goodal": [176, 64], "ob-dermatory": [236, 30], "ob-tonymoly": [250, 31], "ob-naming": [275, 35]});
 const lgHTML=(l,big)=>{const [w,h]=BLS[l[0]],ar=w/h,A=big?16000:9000;let dw=Math.sqrt(A*ar);dw=Math.min(dw,big?260:172);if(dw/ar>(big?96:72))dw=(big?96:72)*ar;return `<div class="lgt"><img src="logos/${l[0]}.webp" alt="${l[1]}" style="--w:${Math.round(dw)}" width="${w}" height="${h}" loading="lazy"></div>`};
 $('#lg-retail').innerHTML=LG.map(l=>lgHTML(l)).join('');
-$('#lg-df').innerHTML=DFL.map(l=>lgHTML(l)).join('');$('#lg-ob3').innerHTML=DB.map(l=>lgHTML(l)).join('');
+$('#lg-df').innerHTML=DFL.map(l=>lgHTML(l)).join('');
 $('#lg-ecom').innerHTML=LGE.map(l=>lgHTML(l,1)).join('');
 $('#lg-ob1').innerHTML=OB1.map(l=>lgHTML(l)).join('');$('#lg-ob2').innerHTML=OB2.map(l=>lgHTML(l)).join('');
 function showPage(n){$$('.page').forEach(el=>el.classList.toggle('on',el.dataset.pg===n))}
